@@ -178,15 +178,37 @@
   </main>
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap section contact-inner">
-      <div>
+      <div class="contact-heading">
         <p class="eyebrow"><i></i> КОНТАКТЫ</p>
         <h2 id="contact-title">Обратная связь</h2>
-        <p class="section-intro">Есть идея для нового уровня или замечание по сайту? Напиши мне.</p>
+        <p class="section-intro">Есть вопрос, заметил ошибку или придумал новый уровень? Напиши мне.</p>
       </div>
-      <address class="contact-links">
-        <a href="https://t.me/Sekayirotten"><span>Telegram</span><b>@Sekayirotten ↗</b></a>
-        <a href="mailto:nikizag24@gmail.com"><span>Почта</span><b>nikizag24@gmail.com ↗</b></a>
-      </address>
+      <form class="feedback-form" action="mailto:nikizag24@gmail.com" method="post" enctype="text/plain" aria-describedby="feedback-note">
+        <div class="feedback-field">
+          <label for="feedback-name">Имя</label>
+          <input id="feedback-name" name="name" autocomplete="name" placeholder="Твоё имя" required maxlength="80">
+        </div>
+        <div class="feedback-field">
+          <label for="feedback-email">Электронная почта</label>
+          <input id="feedback-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required maxlength="254">
+        </div>
+        <div class="feedback-field">
+          <label for="feedback-topic">Тема обращения</label>
+          <select id="feedback-topic" name="topic" required>
+            <option value="" selected disabled>Выбери тему</option>
+            <option>Вопрос</option>
+            <option>Предложение</option>
+            <option>Ошибка на сайте или в игре</option>
+            <option>Другое</option>
+          </select>
+        </div>
+        <div class="feedback-field">
+          <label for="feedback-message">Сообщение</label>
+          <textarea id="feedback-message" name="message" rows="5" placeholder="Расскажи, что хочешь предложить или спросить" required maxlength="1500"></textarea>
+        </div>
+        <button class="button red feedback-submit" type="submit">Подготовить письмо <b aria-hidden="true">→</b></button>
+        <p id="feedback-note" class="feedback-note">Откроется черновик. Отправь его в своём почтовом приложении.</p>
+      </form>
     </div>
   </section>
   <footer><div class="wrap footer-inner"><span>МАРИО <b>АРХИВ</b></span><small>Фанатский проект. Mario и Super Mario принадлежат Nintendo.</small><a href="#">Наверх ↑</a></div></footer>
