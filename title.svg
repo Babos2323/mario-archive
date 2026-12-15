@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 56 29" fill-rule="evenodd">
+<title>Супер Марио</title>
+<defs>
+<linearGradient id="top" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".8" stop-color="#fff"/><stop offset=".8" stop-color="#dcecff"/><stop offset="1" stop-color="#b2d8ff"/></linearGradient>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff487"/><stop offset=".12" stop-color="#ffdf38"/><stop offset=".78" stop-color="#ffca16"/><stop offset=".78" stop-color="#ffa313"/><stop offset="1" stop-color="#ff8b14"/></linearGradient>
+<g id="a" transform="translate(1 1) scale(1.055 1)"><path transform="translate(0 0)" d="M2 0H7V1H8V2H9V4H6V3H3V8H6V7H9V9H8V10H7V11H2V10H1V9H0V2H1V1H2Z"/><path transform="translate(10.25 0)" d="M0 0H3V5H6V0H9V9H8V10H7V11H1V8H6V7H2V6H1V5H0Z"/><path transform="translate(20.5 0)" d="M0 0H9V11H6V3H3V11H0Z"/><path transform="translate(30.75 0)" d="M0 0H8V2.5H3V4.25H7V6.75H3V8.5H8V11H0Z"/><path transform="translate(40 0)" d="M0 0H7V1H8V2H9V6H8V7H7V8H3V11H0ZM3 2.5V5.5H6V2.5Z"/></g>
+<g id="b" transform="translate(1 14.35)"><path transform="translate(0 0)" d="M0 0H3V1.5H4V3H5V4.5H6V3H7V1.5H8V0H11V11H8V6H7V7.5H6V9H5V7.5H4V6H3V11H0Z"/><path transform="translate(12.25 0)" d="M0 11V2H1V1H2V0H7V1H8V2H9V11H6V8H3V11ZM3 2.5V5.5H6V2.5Z"/><path transform="translate(22.5 0)" d="M0 0H7V1H8V2H9V6H8V7H7V8H3V11H0ZM3 2.5V5.5H6V2.5Z"/><path transform="translate(32.75 0)" d="M0 0H3V5.5H4V4H5V2.5H6V1H7V0H10V11H7V5.5H6V7H5V8.5H4V10H3V11H0Z"/><path transform="translate(44 0)" d="M0 2H1V1H2V0H7V1H8V2H9V9H8V10H7V11H2V10H1V9H0ZM3 2.5V8.5H6V2.5Z"/></g>
+</defs>
+<path fill="#111942" d="M3 4H9V10H3ZM15 2H17V7H15ZM26 6H29V15H26ZM3 14H11V22H3ZM15 21H20V27H15ZM49 17H52V25H49Z"/>
+<g stroke="#111942" stroke-width="1.85" fill="#111942">
+<use xlink:href="#a" x=".7" y="2"/><use xlink:href="#a" x=".7" y="1"/><use xlink:href="#a"/></g>
+<use xlink:href="#a" x=".42" y="1.15" fill="#526bc1"/>
+<use xlink:href="#a" fill="url(#top)"/>
+<g stroke="#111942" stroke-width="1.85" fill="#111942">
+<use xlink:href="#b" x=".7" y="2"/><use xlink:href="#b" x=".7" y="1"/><use xlink:href="#b"/></g>
+<use xlink:href="#b" x=".42" y="1.15" fill="#dd4d18"/>
+<use xlink:href="#b" fill="url(#gold)"/>
+</svg>

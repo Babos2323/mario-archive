@@ -3,67 +3,97 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#14142a">
+  <meta name="theme-color" content="#101836">
   <title>Супер Марио — история героя Nintendo</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="cap.svg">
+  <link rel="preload" as="image" href="title.svg">
+  <script src="art.js" defer></script>
   <script src="game.js" defer></script>
   <script src="site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="pad" viewBox="0 0 24 24"><path d="M7 5h10c3 0 4 3 5 9 .9 6-2 7-5 4l-2-2H9l-2 2c-3 3-6 2-5-4C3 8 4 5 7 5Z"/><path d="M6 11h4m-2-2v4m7-1h.1m2.8-2.7h.1"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 0q3 3 0 6m3-9q6 6 0 12"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 1 5 5m-5 0 5-5"/></symbol>
+    <symbol id="pause-icon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M10 4v6H4m16 0h-6V4M4 14h6v6m4 0v-6h6"/></symbol>
+  </svg>
   <header class="top">
     <div class="wrap bar">
-      <a class="brand" href="#" aria-label="Марио Архив, на главную"><span aria-hidden="true">M</span> МАРИО<span class="archive">АРХИВ</span></a>
-      <nav aria-label="Навигация">
-        <a href="#hero-story">О герое</a><a href="#history">Хронология</a><a href="#mechanics"><span class="nav-wide">Как менялась игра</span><span class="nav-short">Механики</span></a><a class="nav-game" href="#game">▶ <span>Играть</span></a>
+      <a class="brand" href="#" aria-label="Марио Архив, на главную"><img src="cap.svg" alt="" width="50" height="42">МАРИО<span>АРХИВ</span></a>
+      <nav id="nav" aria-label="Навигация">
+        <a href="#history">Хронология</a><a href="#hero-story">О герое</a><a href="#characters">Персонажи</a><a href="#mechanics">Механики</a><a href="#contact">Контакты</a>
       </nav>
+      <a class="button gold nav-game" href="#arcade"><svg aria-hidden="true"><use href="#pad"/></svg>Играть</a>
+      <button class="menu" type="button" aria-controls="nav" aria-label="Меню" aria-expanded="false"><span></span></button>
     </div>
+    <div class="scroll-line" aria-hidden="true"></div>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="title">
-      <div class="hero-art" aria-hidden="true"></div>
-      <div class="hero-scenery" aria-hidden="true">
-        <span class="sky-star star-one"></span><span class="sky-star star-two"></span>
-        <span class="sky-star star-three"></span><span class="sky-star star-four"></span>
-        <span class="pixel-flower flower-one"><span></span></span>
-        <span class="pixel-flower flower-two"><span></span></span>
-        <span class="pixel-flower flower-three"><span></span></span>
-      </div>
+      <canvas class="valley" aria-hidden="true"></canvas>
+      <div class="sky" aria-hidden="true"></div>
       <div class="wrap hero-inner">
-        <p class="eyebrow"><i></i> ФАНАТСКИЙ АРХИВ NINTENDO</p>
-        <h1 id="title"><span>СУПЕР</span><strong>МАРИО</strong></h1>
-        <p class="lead">От прыжка через бочку до приключений в трёх измерениях. История героя, который вырос вместе с видеоиграми.</p>
-        <div class="actions">
-          <a class="button red" href="#hero-story">Читать биографию <b aria-hidden="true">↓</b></a>
-          <a class="button outline" href="#game">▶ Играть</a>
+        <div class="hero-copy">
+          <p class="eyebrow"><canvas data-art="star" aria-hidden="true"></canvas>Фанатский архив</p>
+          <h1 id="title"><img src="title.svg" alt="Супер Марио" width="560" height="290"></h1>
+          <p class="lead">От первых прыжков в Donkey Kong до путешествий по галактикам. История героя, с которым выросло целое поколение.</p>
+          <div class="actions">
+            <a class="button red" href="#arcade"><svg aria-hidden="true"><use href="#pad"/></svg>Играть</a>
+            <a class="button light" href="#history">Читать историю <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+          </div>
+        </div>
+        <div class="scene">
+          <canvas data-art="pipe" aria-hidden="true"></canvas>
+          <div class="bricks">
+            <canvas data-art="brick" aria-hidden="true"></canvas>
+            <button type="button" class="bonus" aria-label="Выбить монету из блока"><canvas data-art="block" aria-hidden="true"></canvas></button>
+            <canvas data-art="brick" aria-hidden="true"></canvas>
+          </div>
+          <canvas data-art="jump" aria-hidden="true"></canvas>
+          <canvas data-art="coin" class="coin c1" aria-hidden="true"></canvas>
+          <canvas data-art="coin" class="coin c2" aria-hidden="true"></canvas>
+          <canvas data-art="coin" class="coin c3" aria-hidden="true"></canvas>
+          <span class="bonus-result" role="status"></span>
         </div>
       </div>
-      <span class="hero-tag">ПЕРВОЕ ПОЯВЛЕНИЕ <b>1981</b></span>
     </section>
     <div class="ticker">
       <div class="wrap facts">
-        <div><small>СОЗДАТЕЛЬ</small><b>Сигэру Миямото</b></div>
-        <div><small>ДЕБЮТ</small><b>Donkey Kong</b></div>
-        <div><small>ПЕРВАЯ ИГРА СЕРИИ</small><b>Super Mario Bros.</b></div>
+        <div><canvas data-art="pencil" aria-hidden="true"></canvas><small>Создатель</small><b>Сигэру Миямото</b></div>
+        <div><canvas data-art="arcade" aria-hidden="true"></canvas><small>Дебют</small><b>Donkey Kong</b></div>
+        <div><canvas data-art="calendar" aria-hidden="true"></canvas><small>Год появления</small><b>1981</b></div>
+        <div><canvas data-art="pad" aria-hidden="true"></canvas><small>Первая игра серии</small><b>Super Mario Bros.</b></div>
       </div>
     </div>
     <section class="wrap section" id="history" aria-labelledby="history-title">
       <p class="eyebrow"><i></i> ХРОНОЛОГИЯ</p>
       <h2 id="history-title">От аркад до 3D</h2>
-      <p class="section-intro">От аркадного автомата до домашних и портативных консолей. Здесь указаны годы первых релизов игр.</p>
+      <div class="eras" role="group" aria-label="Игры по десятилетиям" hidden>
+        <button type="button" aria-pressed="true">Все игры</button>
+        <button type="button" aria-pressed="false">1980-е</button>
+        <button type="button" aria-pressed="false">1990-е</button>
+        <button type="button" aria-pressed="false">2000-е</button>
+        <button type="button" aria-pressed="false">2010-е</button>
+        <button type="button" aria-pressed="false">2020-е</button>
+      </div>
       <ol class="timeline">
-        <li><div class="card-art violet"><span aria-hidden="true">↟</span><time datetime="1981">1981</time></div><div class="card-body"><small>АРКАДНЫЙ АВТОМАТ</small><h3>Donkey Kong</h3><p>Дебют героя под именем Jumpman. Он взбирается по стройке, прыгает через бочки и пытается спасти Полин.</p></div></li>
-        <li><div class="card-art teal"><span aria-hidden="true">Ⅱ</span><time datetime="1983">1983</time></div><div class="card-body"><small>АРКАДНЫЙ АВТОМАТ</small><h3>Mario Bros.</h3><p>Марио и Луиджи работают в трубах под городом. Вдвоём можно играть на одном экране.</p></div></li>
-        <li><div class="card-art orange"><span aria-hidden="true">?</span><time datetime="1985">1985</time></div><div class="card-body"><small>FAMICOM / NES</small><h3>Super Mario Bros.</h3><p>Марио отправляется в Грибное королевство. Экран прокручивается, грибы дают новые возможности, а в конце уровней ждёт флаг.</p></div></li>
-        <li><div class="card-art violet"><span aria-hidden="true">❧</span><time datetime="1988">1988</time></div><div class="card-body"><small>FAMICOM</small><h3>Super Mario Bros. 3</h3><p>Уровни соединены картой мира. Суперлист даёт Марио хвост, с которым он может взлетать после разбега.</p></div></li>
-        <li><div class="card-art teal"><span aria-hidden="true">▫</span><time datetime="1989">1989</time></div><div class="card-body"><small>GAME BOY</small><h3>Super Mario Land</h3><p>Первое портативное приключение Марио. Он путешествует по Сарасаленду и спасает принцессу Дейзи от пришельца Татанги.</p></div></li>
-        <li><div class="card-art orange"><span aria-hidden="true">⬭</span><time datetime="1990">1990</time></div><div class="card-body"><small>SUPER FAMICOM</small><h3>Super Mario World</h3><p>Марио и Луиджи прибывают в Страну динозавров. Там они встречают Йоши, который помогает им в путешествии.</p></div></li>
-        <li><div class="card-art orange"><span aria-hidden="true">⚑</span><time datetime="1992">1992</time></div><div class="card-body"><small>SUPER FAMICOM</small><h3>Super Mario Kart</h3><p>Марио, его друзья и соперники садятся за руль. Вместо финишного флага платформера здесь гонки по кругу и предметы, которые меняют их ход.</p></div></li>
-        <li><div class="card-art teal"><span aria-hidden="true">✦</span><time datetime="1996">1996</time></div><div class="card-body"><small>NINTENDO 64</small><h3>Super Mario 64</h3><p>Серия переходит в полноценное 3D. Из замка Пич Марио попадает в разные миры через картины и собирает звёзды.</p></div></li>
-        <li><div class="card-art violet"><span aria-hidden="true">✧</span><time datetime="2007">2007</time></div><div class="card-body"><small>WII</small><h3>Super Mario Galaxy</h3><p>Марио прыгает между планетами. Гравитация тянет его к поверхности, поэтому по некоторым планетам можно обойти кругом.</p></div></li>
-        <li><div class="card-art teal"><span aria-hidden="true">▦</span><time datetime="2015">2015</time></div><div class="card-body"><small>WII U</small><h3>Super Mario Maker</h3><p>Редактор позволяет строить собственные уровни из знакомых труб, блоков, платформ и врагов.</p></div></li>
-        <li><div class="card-art orange"><span aria-hidden="true">◒</span><time datetime="2017">2017</time></div><div class="card-body"><small>NINTENDO SWITCH</small><h3>Super Mario Odyssey</h3><p>Марио путешествует по королевствам и собирает луны. С помощью Кэппи он может управлять существами и предметами.</p></div></li>
-        <li><div class="card-art violet"><span aria-hidden="true">✿</span><time datetime="2023">2023</time></div><div class="card-body"><small>NINTENDO SWITCH</small><h3>Super Mario Bros. Wonder</h3><p>В Цветочном королевстве чудо-цветы меняют правила прямо на ходу. Даже трубы могут ожить.</p></div></li>
+        <li><div class="card-art"><canvas aria-hidden="true" width="216" height="86"></canvas><time datetime="1981">1981</time></div><div class="card-body"><small>АРКАДНЫЙ АВТОМАТ</small><h3>Donkey Kong</h3><p>Дебют героя под именем Jumpman. Он взбирается по стройке, прыгает через бочки и пытается спасти Полин.</p></div></li>
+        <li><div class="card-art"><canvas aria-hidden="true" width="216" height="86"></canvas><time datetime="1983">1983</time></div><div class="card-body"><small>АРКАДНЫЙ АВТОМАТ</small><h3>Mario Bros.</h3><p>Марио и Луиджи работают в трубах под городом. Вдвоём можно играть на одном экране.</p></div></li>
+        <li><div class="card-art"><canvas aria-hidden="true" width="216" height="86"></canvas><time datetime="1985">1985</time></div><div class="card-body"><small>FAMICOM / NES</small><h3>Super Mario Bros.</h3><p>Марио отправляется в Грибное королевство. Экран прокручивается, грибы дают новые возможности, а в конце уровней ждёт флаг.</p></div></li>
+        <li><div class="card-art"><canvas aria-hidden="true" width="216" height="86"></canvas><time datetime="1988">1988</time></div><div class="card-body"><small>FAMICOM</small><h3>Super Mario Bros. 3</h3><p>Уровни соединены картой мира. Суперлист даёт Марио хвост, с которым он может взлетать после разбега.</p></div></li>
+        <li><div class="card-art"><canvas aria-hidden="true" width="216" height="86"></canvas><time datetime="1989">1989</time></div><div class="card-body"><small>GAME BOY</small><h3>Super Mario Land</h3><p>Первое портативное приключение Марио. Он путешествует по Сарасаленду и спасает принцессу Дейзи от пришельца Татанги.</p></div></li>
+        <li><div class="card-art"><canvas aria-hidden="true" width="216" height="86"></canvas><time datetime="1990">1990</time></div><div class="card-body"><small>SUPER FAMICOM</small><h3>Super Mario World</h3><p>Марио и Луиджи прибывают в Страну динозавров. Там они встречают Йоши, который помогает им в путешествии.</p></div></li>
+        <li><div class="card-art"><canvas aria-hidden="true" width="216" height="86"></canvas><time datetime="1992">1992</time></div><div class="card-body"><small>SUPER FAMICOM</small><h3>Super Mario Kart</h3><p>Марио, его друзья и соперники садятся за руль. Вместо финишного флага платформера здесь гонки по кругу и предметы, которые меняют их ход.</p></div></li>
+        <li><div class="card-art"><canvas aria-hidden="true" width="216" height="86"></canvas><time datetime="1996">1996</time></div><div class="card-body"><small>NINTENDO 64</small><h3>Super Mario 64</h3><p>Серия переходит в полноценное 3D. Из замка Пич Марио попадает в разные миры через картины и собирает звёзды.</p></div></li>
+        <li><div class="card-art"><canvas aria-hidden="true" width="216" height="86"></canvas><time datetime="2007">2007</time></div><div class="card-body"><small>WII</small><h3>Super Mario Galaxy</h3><p>Марио прыгает между планетами. Гравитация тянет его к поверхности, поэтому по некоторым планетам можно обойти кругом.</p></div></li>
+        <li><div class="card-art"><canvas aria-hidden="true" width="216" height="86"></canvas><time datetime="2015">2015</time></div><div class="card-body"><small>WII U</small><h3>Super Mario Maker</h3><p>Редактор позволяет строить собственные уровни из знакомых труб, блоков, платформ и врагов.</p></div></li>
+        <li><div class="card-art"><canvas aria-hidden="true" width="216" height="86"></canvas><time datetime="2017">2017</time></div><div class="card-body"><small>NINTENDO SWITCH</small><h3>Super Mario Odyssey</h3><p>Марио путешествует по королевствам и собирает луны. С помощью Кэппи он может управлять существами и предметами.</p></div></li>
+        <li><div class="card-art"><canvas aria-hidden="true" width="216" height="86"></canvas><time datetime="2023">2023</time></div><div class="card-body"><small>NINTENDO SWITCH</small><h3>Super Mario Bros. Wonder</h3><p>В Цветочном королевстве чудо-цветы меняют правила прямо на ходу. Даже трубы могут ожить.</p></div></li>
       </ol>
       <p class="source"><a href="https://www.nintendo.com/jp/character/mario/en/history/index.html">Хронология Nintendo с датами первых релизов ↗</a> · <a href="https://www.nintendo.com/en-gb/Games/Explore-Games/Characters-hub/Super-Mario-Hub/Super-Mario-Bros-Hub-Mario-Games-627604.html">Описание игр серии ↗</a></p>
     </section>
@@ -105,10 +135,10 @@
         <h2 id="characters-title">Друзья и соперники</h2>
       </div>
       <div class="cast-grid">
-        <article class="cast-card cast-green" data-reveal><span aria-hidden="true">L</span><h3>Луиджи</h3><p>Брат Марио и напарник в Mario Bros. Позже Луиджи стал главным героем Luigi’s Mansion, где исследует особняки и ловит призраков.</p></article>
-        <article class="cast-card cast-pink" data-reveal><span aria-hidden="true">♢</span><h3>Пич</h3><p>Правительница Грибного королевства. В Super Mario Bros. её спасают братья, а в западной версии Super Mario Bros. 2 за неё уже можно играть.</p></article>
-        <article class="cast-card cast-aqua" data-reveal><span aria-hidden="true">●</span><h3>Йоши</h3><p>Друг Марио из Страны динозавров. В Super Mario World он носит героя на спине и может хватать врагов длинным языком.</p></article>
-        <article class="cast-card cast-gold" data-reveal><span aria-hidden="true">▲</span><h3>Боузер</h3><p>Король Куп и главный соперник Марио. В платформерах он устраивает ловушки, а в Mario Kart сам выходит на старт.</p></article>
+        <article class="cast-card cast-green" data-reveal><canvas data-art="greenCap" aria-hidden="true"></canvas><h3>Луиджи</h3><p>Брат Марио и напарник в Mario Bros. Позже Луиджи стал главным героем Luigi’s Mansion, где исследует особняки и ловит призраков.</p></article>
+        <article class="cast-card cast-pink" data-reveal><canvas data-art="crown" aria-hidden="true"></canvas><h3>Пич</h3><p>Правительница Грибного королевства. В Super Mario Bros. её спасают братья, а в западной версии Super Mario Bros. 2 за неё уже можно играть.</p></article>
+        <article class="cast-card cast-aqua" data-reveal><canvas data-art="egg" aria-hidden="true"></canvas><h3>Йоши</h3><p>Друг Марио из Страны динозавров. В Super Mario World он носит героя на спине и может хватать врагов длинным языком.</p></article>
+        <article class="cast-card cast-gold" data-reveal><canvas data-art="shell" aria-hidden="true"></canvas><h3>Боузер</h3><p>Король Куп и главный соперник Марио. В платформерах он устраивает ловушки, а в Mario Kart сам выходит на старт.</p></article>
       </div>
       <p class="source"><a href="https://www.nintendo.com/en-gb/Games/Explore-Games/Characters-hub/Super-Mario-Hub/Characters-2493286.html">Персонажи на сайте Nintendo ↗</a> · <a href="https://www.nintendo.com/en-gb/Games/NES/Super-Mario-Bros-2-755879.html">О героях Super Mario Bros. 2 ↗</a></p>
     </section>
@@ -132,15 +162,15 @@
       <p class="section-intro">Посмотри, как три поколения игр заново придумывали знакомые действия Марио.</p>
       <div class="exhibits">
         <article class="exhibit exhibit-jump">
-          <div class="exhibit-art" aria-hidden="true"><span>↗</span><i></i><i></i><i></i></div>
+          <div class="exhibit-art" aria-hidden="true"><canvas data-art="block"></canvas><i></i><i></i><i></i></div>
           <div class="exhibit-body"><small>SUPER MARIO BROS.</small><h3>Разбег и прыжок</h3><p>Разбег помогает перепрыгнуть более широкий разрыв. А кирпичи над головой можно ударить снизу, чтобы найти монеты или бонусы.</p></div>
         </article>
         <article class="exhibit exhibit-space">
-          <div class="exhibit-art" aria-hidden="true"><span>✦</span><i></i><i></i><i></i></div>
+          <div class="exhibit-art" aria-hidden="true"><canvas data-art="star"></canvas><i></i><i></i><i></i></div>
           <div class="exhibit-body"><small>SUPER MARIO 64</small><h3>Свобода в 3D</h3><p>На карту можно вернуться за другой звездой. Знакомое место открывается с новой стороны, если выбрать другую цель или маршрут.</p></div>
         </article>
         <article class="exhibit exhibit-world">
-          <div class="exhibit-art" aria-hidden="true"><span>✿</span><i></i><i></i><i></i></div>
+          <div class="exhibit-art" aria-hidden="true"><canvas data-art="flower"></canvas><i></i><i></i><i></i></div>
           <div class="exhibit-body"><small>SUPER MARIO BROS. WONDER</small><h3>Меняющиеся правила</h3><p>Чудо-цветок может изменить сам уровень. Знакомые препятствия оживают, и приходится сразу решать, куда двигаться дальше.</p></div>
         </article>
       </div>
@@ -149,19 +179,28 @@
     <section class="wrap section" id="game" aria-labelledby="game-title">
       <p class="eyebrow"><i></i> МИНИ-ИГРА</p>
       <h2 id="game-title">Прыжок за звёздами</h2>
-      <p class="section-intro" id="controls">Найди маяк на каждом уровне. Прыгай на жуков сверху и собирай звёзды для счёта. <span class="desktop-keys">Движение — ← → или A / D, прыжок — пробел, ↑ или W.</span><span class="touch-keys">Удерживай стрелку для движения и нажимай «Прыжок» другой рукой.</span></p>
+      <p class="section-intro" id="controls">Доберись до маяка, собирай звёзды и прыгай на жуков сверху. <span class="desktop-keys">Двигайся стрелками или A и D, прыгай пробелом, ↑ или W. Пауза — P.</span><span class="touch-keys">Зажми стрелку движения и нажимай «Прыжок» другой рукой.</span> Чем дольше держишь кнопку, тем выше прыжок.</p>
       <ol class="level-roadmap" aria-label="Уровни платформера">
-        <li><span>01</span><div><b>Луговая тропа</b><small>Первые трубы и короткие разрывы</small></div></li>
-        <li><span>02</span><div><b>Медные шахты</b><small>Более широкие разрывы и быстрые жуки</small></div></li>
-        <li><span>03</span><div><b>Небесный маяк</b><small>Узкие площадки и цепочки прыжков</small></div></li>
+        <li><button type="button" data-level="0"><span>01</span><b>Луговая тропа</b><small>Первые трубы и короткие разрывы</small><strong></strong></button></li>
+        <li><button type="button" data-level="1"><span>02</span><b>Медные шахты</b><small>Подъёмники и быстрые жуки</small><strong></strong></button></li>
+        <li><button type="button" data-level="2"><span>03</span><b>Небесный маяк</b><small>Подвижные платформы над пропастью</small><strong></strong></button></li>
       </ol>
-      <div class="arcade">
-        <div class="arcade-bar"><span id="level-label">1/3 · Луговая тропа</span><div class="game-stats"><span id="lives" aria-label="Жизни: 3 из 3">♥♥♥</span><span id="score">★ 0 / 8</span></div></div>
+      <div class="arcade" id="arcade" role="group" aria-labelledby="game-title">
+        <div class="arcade-bar">
+          <span id="level-label">1/3 · Луговая тропа</span>
+          <div class="game-stats"><span id="lives" aria-label="Жизни: 3 из 3">♥♥♥</span><span id="score">★ 0 / 8</span></div>
+          <div class="tools">
+            <button type="button" id="audio" aria-label="Звук" title="Звук" aria-pressed="false"><svg aria-hidden="true"><use href="#mute"/></svg></button>
+            <button type="button" id="pause" aria-label="Пауза" title="Пауза (P)" disabled><svg aria-hidden="true"><use href="#pause-icon"/></svg></button>
+            <button type="button" id="fullscreen" aria-label="На весь экран" title="На весь экран"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+          </div>
+        </div>
+        <div class="track" aria-hidden="true"><div></div></div>
         <div class="stage">
           <canvas id="world" width="800" height="360" tabindex="0" aria-label="Игровое поле" aria-describedby="controls">Для игры нужен браузер с поддержкой Canvas.</canvas>
           <div class="game-overlay" id="overlay">
-            <h3 id="message">Готов к прыжку?</h3>
-            <p id="result" role="status">Три уровня. На каждом — по три жизни.</p>
+            <h3 id="message">Луговая тропа</h3>
+            <p id="result" role="status">Найди маяк. Голубой щит защитит от жука.</p>
             <button type="button" class="button red" id="start">Начать игру <b aria-hidden="true">→</b></button>
           </div>
         </div>
@@ -171,19 +210,19 @@
             <button type="button" data-key="right" aria-label="Направо">→</button>
             <button type="button" data-key="jump">↑ Прыжок</button>
           </div>
-          <button type="button" id="restart">↻ Уровень заново</button>
+          <button type="button" id="restart">↻ Заново</button>
         </div>
       </div>
     </section>
   </main>
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap section contact-inner">
-      <div class="contact-heading">
+      <div class="contact-heading" data-reveal>
         <p class="eyebrow"><i></i> КОНТАКТЫ</p>
         <h2 id="contact-title">Обратная связь</h2>
         <p class="section-intro">Есть вопрос, заметил ошибку или придумал новый уровень? Напиши мне.</p>
       </div>
-      <form class="feedback-form" action="mailto:nikizag24@gmail.com" method="post" enctype="text/plain" aria-describedby="feedback-note">
+      <form data-reveal class="feedback-form" action="mailto:nikizag24@gmail.com" method="post" enctype="text/plain" aria-describedby="feedback-note">
         <div class="feedback-field">
           <label for="feedback-name">Имя</label>
           <input id="feedback-name" name="name" autocomplete="name" placeholder="Твоё имя" required maxlength="80">
