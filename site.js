@@ -129,18 +129,95 @@
   }
 })();
 
-const feedbackForm = document.querySelector('.feedback-form');
-feedbackForm.addEventListener('submit', event => {
-  event.preventDefault();
-  const fields = new FormData(feedbackForm);
-  const subject = 'Марио Архив — ' + fields.get('topic');
-  const body = [
-    'Имя: ' + fields.get('name').trim(),
-    'Почта для ответа: ' + fields.get('email').trim(),
-    '',
-    fields.get('message').trim(),
-  ].join('\r\n');
+// FormSubmit can confirm acceptance, but cannot confirm inbox delivery.
+(() => {
+  const form = document.querySelector('.feedback-form');
+  const submit = form.querySelector('button[type="submit"]');
+  const label = submit.querySelector('span');
+  const status = form.querySelector('.feedback-status');
+  const fallback = form.querySelector('.direct-mail');
+  const direct = fallback.href;
+  const fields = form.elements;
+  const endpoint = new URL(form.action);
+  endpoint.pathname = '/ajax' + endpoint.pathname;
+  const localFile = location.protocol === 'file:';
+  if (localFile) {
+    form.querySelector('#feedback-note').textContent =
+      'Для отправки с сайта запусти start-site.cmd или открой сайт по HTTP/HTTPS. Можно также написать напрямую.';
+  } else if (location.protocol === 'https:' && location.hostname.endsWith('.github.io')) {
+    fields._url.value = location.origin + location.pathname;
+  }
 
-  window.location.href = feedbackForm.getAttribute('action') +
-    '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-});
+  function report(kind, text) {
+    status.dataset.kind = kind;
+    status.textContent = text;
+    status.hidden = !text;
+  }
+
+  function prepareMessage() {
+    const data = new FormData(form);
+    const subject = 'Марио Архив — ' + (data.get('topic') || 'Обратная связь');
+    data.set('_subject',subject);
+    const body = [data.get('name').trim(),data.get('email'),'',
+      data.get('message').trim()].join('\r\n').trim();
+    fallback.href = direct + '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(body);
+    return data;
+  }
+
+  form.addEventListener('input', event => {
+    event.target.setCustomValidity('');
+    prepareMessage();
+    if (!submit.disabled) report('', '');
+  });
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submit.disabled || fields._honey.value) return;
+    for (const key of ['name','message']) {
+      const field = fields.namedItem(key);
+      if (!field.value.trim()) {
+        field.setCustomValidity('Заполни поле текстом.');
+        field.reportValidity();
+        return;
+      }
+    }
+    const data = prepareMessage();
+    if (localFile) {
+      report('error','Страница открыта с диска. Нажми «Отправить через почту» ниже и отправь готовое письмо.');
+      return;
+    }
+    submit.disabled = true;
+    label.textContent = 'Отправляем…';
+    report('', '');
+    const controller = new AbortController();
+    const slow = setTimeout(()=>report('waiting','Ждём ответ FormSubmit. Не отправляй сообщение повторно.'), 8000);
+    const timeout = setTimeout(()=>controller.abort(), 115000);
+    try {
+      const response = await fetch(endpoint, {
+        method:'POST', headers:{Accept:'application/json'},
+        body:new URLSearchParams(data),
+        signal:controller.signal, referrerPolicy:'strict-origin'
+      });
+      if (!response.ok) {
+        report('error','Ошибка FormSubmit ('+response.status+'). Отправка не подтверждена. Текст остался в форме, его можно отправить через почту.');
+        return;
+      }
+      const result = await response.json();
+      if (/activat|confirm your email/i.test(result.message || '')) {
+        report('error','Сервис запрашивает подтверждение владельца. Напиши напрямую через почту.');
+      } else if (result.success === true || result.success === 'true') {
+        report('ok','FormSubmit принял сообщение. Если ответ долго не приходит, напиши напрямую через почту.');
+      } else {
+        report('error','FormSubmit не принял сообщение. Проверь поля или отправь письмо напрямую.');
+      }
+    } catch {
+      report('error','Нет подтверждения от сервиса. Текст остался в форме. Можно отправить письмо напрямую.');
+    } finally {
+      clearTimeout(slow);
+      clearTimeout(timeout);
+      submit.disabled = false;
+      label.textContent = 'Отправить сообщение';
+    }
+  });
+})();

@@ -36,7 +36,35 @@ const Art = (() => {
     return border ? outline(result) : result;
   }
 
-  // Jump pose based on the red cap, overalls and profile in the supplied sprite.
+  // The head and overalls are shared across the jump, idle and running frames.
+  function profile(r) {
+    // Profile, ear and moustache.
+    r('k',21,4,5,4,23,8,2,2,25,8,2,5,22,12,3,3);
+    r('k',6,6,15,8,8,12,14,4,11,15,8,2);
+    r('h',6,7,9,6,7,12,6,3);
+    r('t',8,8,4,5,11,11,3,4,13,6,9,10,21,8,2,6,22,9,4,3);
+    r('f',14,7,4,5,20,7,2,4,21,9,4,2,22,10,4,1,15,14,5,1,8,9,2,3);
+    r('n',7,7,7,2,6,9,2,4,10,9,2,3,11,11,2,2,8,13,2,1);
+    r('k',18,7,2,4,19,11,2,2,17,12,7,2,16,13,6,1);
+    r('w',18,7,1,1);
+    r('#eb742e',12,14,3,2,14,15,6,1,23,11,2,1);
+    // Cap.
+    r('d',6,4,15,3,8,2,12,3,10,1,9,2,17,5,8,2);
+    r('r',7,4,13,2,8,3,12,2,10,1,8,3,18,5,7,1);
+    r('p',9,3,3,1,11,2,5,1,21,5,3,1);
+    r('w',16,2,3,3,15,3,2,2);
+    r('r',17,3,1,1);
+  }
+  function overalls(r) {
+    r('d',6,17,14,6,4,19,6,5,7,22,4,3);
+    r('r',7,17,13,4,5,18,6,4);
+    r('p',6,18,3,1,5,19,2,1);
+    r('u',10,16,4,4,12,19,4,3,19,17,2,5,11,21,11,4);
+    r('b',11,16,2,3,13,18,2,5,20,18,1,4,12,21,9,4,10,23,4,3);
+    r('a',11,17,1,2,13,19,1,2,15,21,4,1);
+    r('y',13,22,2,2,19,22,2,2);
+    r('e',13,22,1,1,19,22,1,1);
+  }
   const jump=outline(canvas(35,34,(ctx,r)=>{
     ctx.translate(3,0);
     // Raised arm and glove.
@@ -59,35 +87,65 @@ const Art = (() => {
     r('u',7,23,16,5,9,27,6,3,15,27,3,2,19,21,5,6);
     r('b',9,23,13,4,10,26,5,2,20,21,3,4,8,24,2,2);
     r('a',20,21,3,1,21,22,2,1,10,27,3,1);
-    // Overalls and trailing arm.
-    r('d',6,17,14,6,4,19,6,5,7,22,4,3);
-    r('r',7,17,13,4,5,18,6,4);
-    r('p',6,18,3,1,5,19,2,1);
-    r('u',10,16,4,4,12,19,4,3,19,17,2,5,11,21,11,4);
-    r('b',11,16,2,3,13,18,2,5,20,18,1,4,12,21,9,4,10,23,4,3);
-    r('a',11,17,1,2,13,19,1,2,15,21,4,1);
-    r('y',13,22,2,2,19,22,2,2);
-    r('e',13,22,1,1,19,22,1,1);
+    overalls(r);
     r('k',1,20,6,5,2,21,6,3);
     r('z',0,21,6,3,1,23,4,2,2,20,3,2,5,21,2,2);
     r('w',1,21,4,2,2,20,2,2,0,22,2,1);
-    // Profile, ear and moustache.
-    r('k',21,4,5,4,23,8,2,2,25,8,2,5,22,12,3,3);
-    r('k',6,6,15,8,8,12,14,4,11,15,8,2);
-    r('h',6,7,9,6,7,12,6,3);
-    r('t',8,8,4,5,11,11,3,4,13,6,9,10,21,8,2,6,22,9,4,3);
-    r('f',14,7,4,5,20,7,2,4,21,9,4,2,22,10,4,1,15,14,5,1,8,9,2,3);
-    r('n',7,7,7,2,6,9,2,4,10,9,2,3,11,11,2,2,8,13,2,1);
-    r('k',18,7,2,4,19,11,2,2,17,12,7,2,16,13,6,1);
-    r('w',18,7,1,1);
-    r('#eb742e',12,14,3,2,14,15,6,1,23,11,2,1);
-    // Cap.
-    r('d',6,4,15,3,8,2,12,3,10,1,9,2,17,5,8,2);
-    r('r',7,4,13,2,8,3,12,2,10,1,8,3,18,5,7,1);
-    r('p',9,3,3,1,11,2,5,1,21,5,3,1);
-    r('w',16,2,3,3,15,3,2,2);
-    r('r',17,3,1,1);
+    profile(r);
   }));
+
+  function groundPose(stride) {
+    return outline(canvas(35,34,(ctx,r)=>{
+      // Separate hands and boots swing in opposite directions.
+      function boot(x,y) {
+        ctx.save();
+        ctx.translate(x,y);
+        r('k',0,0,7,5,6,2,4,3);
+        r('n',1,0,5,4,4,2,5,2);
+        r('#cc6020',2,1,4,2,6,2,2,1);
+        r('t',3,1,3,1);
+        r('o',1,4,8,1);
+        ctx.restore();
+      }
+      function glove(x,y) {
+        ctx.save();
+        ctx.translate(x,y);
+        r('k',0,0,7,5,1,4,5,2);
+        r('i',1,1,5,4);
+        r('z',1,1,4,3,4,2,2,2);
+        r('w',1,1,4,2,2,3,1,1);
+        ctx.restore();
+      }
+      // Align the centre of the torso with the jumping sprite.
+      ctx.translate(1,2);
+      const near=Math.max(stride,0);
+      const far=Math.max(-stride,0);
+      const backX=8-stride*6;
+      const frontX=16+near*5-far*12;
+      const armX=5+stride*7;
+      const armY=22-4*Math.abs(stride);
+      r('d',18,17,5,6,21-stride*3,19,4,5);
+      r('r',20,18,3,4);
+      glove(20-stride*4,21-far*3);
+      r('u',9,23,12,4,frontX,24-near*2-far,6,5);
+      r('b',frontX+1,24-near*2-far,5,4);
+      r('a',frontX+2,24-near*2-far,4,1);
+      boot(frontX,27-near*3-far*2);
+      r('u',backX,24-far*2,7,5,8,23,10,4);
+      r('b',backX+1,24-far*2,5,4,9,23,9,3);
+      r('a',backX+1,24-far*2,2,2);
+      boot(backX,27);
+      overalls(r);
+      r('b',7,23,4,2);
+      r('d',5,17,6,6,Math.min(armX+1,6),18,Math.abs(armX-5)+5,4);
+      r('r',6,17,5,4,Math.min(armX+1,6),18,Math.abs(armX-5)+4,3);
+      r('p',7,17,3,1);
+      glove(armX,armY);
+      profile(r);
+    }));
+  }
+  const idle=groundPose(0);
+  const running=[groundPose(1),idle,groundPose(-1),idle];
   const star=sprite([
     '......ee......','.....eyyy.....','.....eyyy.....','....eyyyyy....',
     'eeeeeyyyyyyyyy','eyyyyyyyyyyyyo','.yyyyyyyyyyyo.','..yyyyyyyyyo..',
@@ -172,7 +230,7 @@ const Art = (() => {
     el.width=img.width; el.height=img.height;
     el.getContext('2d').drawImage(img,0,0);
   }
-  return {canvas,outline,sprite,icons,drawIcon,cloud,pipe};
+  return {canvas,outline,sprite,icons,drawIcon,cloud,pipe,idle,running};
 })();
 
 // Mountain silhouettes and turf are also used by the game and timeline.

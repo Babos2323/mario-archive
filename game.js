@@ -13,8 +13,6 @@ const message = document.querySelector('#message');
 const result = document.querySelector('#result');
 const start = document.querySelector('#start');
 const controls = [...document.querySelectorAll('[data-key]')];
-const portrait = new Image();
-portrait.src = 'mario-transparent.png';
 
 
 const ground = 308;
@@ -664,22 +662,15 @@ function drawPlayer() {
   ctx.save();
   ctx.translate(px,py);ctx.scale(player.facing,1);
   if(player.invulnerable>0 && !motion.matches) ctx.globalAlpha=.75+Math.sin(ticks*.22)*.22;
-  if(!player.grounded && !motion.matches) {
-    Art.drawIcon(ctx,'jump',-23,-45,47,45);
-  } else if(portrait.complete && portrait.naturalWidth) {
-    const stride=motion.matches || !player.vx?0:Math.sin(player.walk*.23);
-    const squash=motion.matches?0:Math.round(player.land*.7);
-    const height=player.h-squash;
-    const width=32+squash;
-    const top=-height-Math.round(Math.abs(stride)*2);
-    // Keep the supplied upper body intact and alternate the two boots while running.
-    ctx.drawImage(portrait,254,138,721,770,-width/2,top,width,height-8);
-    for(const side of [-1,1]){
-      const source=side===-1?254:614;
-      const lift=Math.round(Math.max(0,stride*side)*4);
-      ctx.drawImage(portrait,source,908,360,183,side<0?-width/2:0,top+height-8,width/2,-top-height+8-lift);
-    }
-  } else Art.drawIcon(ctx,'jump',-22,-43,44,43);
+  const moving = player.grounded && Math.abs(player.vx) > .1 && !motion.matches;
+  const frame = moving ? Math.floor(player.walk / 14) % Art.running.length : 0;
+  let pose = Art.idle;
+  if (!player.grounded) pose = Art.icons.jump;
+  else if (moving) pose = Art.running[frame];
+  const bounce = moving && frame % 2 === 0 ? 2 : 0;
+  const landing = motion.matches ? 0 : Math.round(player.land * .55);
+  const height = 45 - landing;
+  ctx.drawImage(pose, -23, -height - bounce, 47, height);
   ctx.restore();
 }
 function draw() {
@@ -733,7 +724,6 @@ function frame(now) {
   frameId=requestAnimationFrame(frame);
 }
 
-portrait.addEventListener('load',()=>{lastStaticState=null;});
 preview();
 resizeView();
 compactView.addEventListener('change',resizeView);
