@@ -129,7 +129,7 @@
   }
 })();
 
-// FormSubmit can confirm acceptance, but cannot confirm inbox delivery.
+// Formspree can confirm acceptance, but cannot confirm inbox delivery.
 (() => {
   const form = document.querySelector('.feedback-form');
   const submit = form.querySelector('button[type="submit"]');
@@ -139,13 +139,11 @@
   const direct = fallback.href;
   const fields = form.elements;
   const endpoint = new URL(form.action);
-  endpoint.pathname = '/ajax' + endpoint.pathname;
+  const configured = /^\/f\/[a-z0-9]+$/i.test(endpoint.pathname) && !endpoint.pathname.endsWith('/FORM_ID');
   const localFile = location.protocol === 'file:';
   if (localFile) {
     form.querySelector('#feedback-note').textContent =
       'Для отправки с сайта запусти start-site.cmd или открой сайт по HTTP/HTTPS. Можно также написать напрямую.';
-  } else if (location.protocol === 'https:' && location.hostname.endsWith('.github.io')) {
-    fields._url.value = location.origin + location.pathname;
   }
 
   function report(kind, text) {
@@ -157,7 +155,7 @@
   function prepareMessage() {
     const data = new FormData(form);
     const subject = 'Марио Архив — ' + (data.get('topic') || 'Обратная связь');
-    data.set('_subject',subject);
+    data.set('subject', subject);
     const body = [data.get('name').trim(),data.get('email'),'',
       data.get('message').trim()].join('\r\n').trim();
     fallback.href = direct + '?subject=' + encodeURIComponent(subject) +
@@ -173,7 +171,7 @@
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (submit.disabled || fields._honey.value) return;
+    if (submit.disabled || fields._gotcha.value) return;
     for (const key of ['name','message']) {
       const field = fields.namedItem(key);
       if (!field.value.trim()) {
@@ -187,11 +185,15 @@
       report('error','Страница открыта с диска. Нажми «Отправить через почту» ниже и отправь готовое письмо.');
       return;
     }
+    if (!configured) {
+      report('error','Форма Formspree ещё не подключена. Можно отправить письмо через почту.');
+      return;
+    }
     submit.disabled = true;
     label.textContent = 'Отправляем…';
     report('', '');
     const controller = new AbortController();
-    const slow = setTimeout(()=>report('waiting','Ждём ответ FormSubmit. Не отправляй сообщение повторно.'), 8000);
+    const slow = setTimeout(()=>report('waiting','Ждём ответ Formspree. Не отправляй сообщение повторно.'), 8000);
     const timeout = setTimeout(()=>controller.abort(), 115000);
     try {
       const response = await fetch(endpoint, {
@@ -199,17 +201,13 @@
         body:new URLSearchParams(data),
         signal:controller.signal, referrerPolicy:'strict-origin'
       });
-      if (!response.ok) {
-        report('error','Ошибка FormSubmit ('+response.status+'). Отправка не подтверждена. Текст остался в форме, его можно отправить через почту.');
-        return;
-      }
-      const result = await response.json();
-      if (/activat|confirm your email/i.test(result.message || '')) {
-        report('error','Сервис запрашивает подтверждение владельца. Напиши напрямую через почту.');
-      } else if (result.success === true || result.success === 'true') {
-        report('ok','FormSubmit принял сообщение. Если ответ долго не приходит, напиши напрямую через почту.');
+      if (response.ok) {
+        report('ok','Formspree принял сообщение.');
       } else {
-        report('error','FormSubmit не принял сообщение. Проверь поля или отправь письмо напрямую.');
+        const message = response.status === 429
+          ? 'Слишком много попыток. Попробуй позже или отправь письмо через почту.'
+          : 'Formspree не принял сообщение. Текст остался в форме, его можно отправить через почту.';
+        report('error', message);
       }
     } catch {
       report('error','Нет подтверждения от сервиса. Текст остался в форме. Можно отправить письмо напрямую.');
